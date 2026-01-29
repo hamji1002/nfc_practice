@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTC 2101</title>
+  <style>
+    :root {
+      --bg: #F2F0E9;
+      --ink: #1a1a1a;
+      --red: #C4302B; 
+      --blue: #2B4C7E;
+      --orange: #D95D39;
+
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --serif: "Times New Roman", Times, serif;
+      --mono: "Courier New", Courier, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      padding: 2rem;
+      min-height: 100vh;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+    }
+
+
+    .wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: minmax(100px, auto);
+      gap: 16px;
+    }
+
+
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--ink);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+
+    
+    .head {
+      grid-column: span 8;
+      grid-row: span 4;
+      background: var(--ink);
+      color: var(--bg);
+      border: none;
+      z-index: 1;
+    }
+
+    .access {
+      grid-column: span 4;
+      grid-row: span 5; 
+      background: var(--orange);
+      border: none;
+      transform: translateY(2rem);
+      z-index: 2;
+    }
+
+    .panic {
+      grid-column: span 7;
+      grid-row: span 3;
+      margin-top: -3rem; /* Pull up */
+      margin-left: 1.5rem;
+      z-index: 3;
+      border: 1px solid var(--ink); 
+    }
+
+    .quote {
+      background: var(--bg);
+      border: 1px solid var(--ink);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      grid-column: span 5;
+      grid-row: span 2;
+      border: none;
+      justify-content: flex-end;
+      padding-bottom: 0;
+    }
+
+    .rules {
+      grid-column: span 6;
+      grid-row: span 5; 
+      margin-top: 4rem;
+      border-top: 4px solid var(--ink);
+      padding-top: 1rem;
+      border-left: none; 
+      border-right: none; 
+      border-bottom: none;
+    }
+
+    .tactics {
+      grid-column: span 6;
+      grid-row: span 5;
+      background: var(--blue);
+      color: var(--bg); 
+      margin-top: 4rem;
+      padding: 2rem;
+      transform: translateY(2rem); 
+      border: none;
+    }
+
+
+    
+    .serif { font-family: var(--serif); font-style: italic; }
+    .mono { font-family: var(--mono); letter-spacing: -0.05em; text-transform: uppercase; }
+
+
+    .head h1 {
+      font-size: 6rem;
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      margin-top: 3rem; 
+    }
+    
+    .head .info {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #555;
+      padding-top: 1rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+
+    .vertical-type {
+      writing-mode: vertical-rl;
+      font-family: var(--mono);
+      font-weight: bold;
+      font-size: 0.8rem;
+      letter-spacing: 5px;
+    }
+
+    .links { 
+      margin-top: auto; 
+    }
+    
+    .links a {
+      display: block;
+      font-size: 2rem;
+      border-bottom: 2px solid var(--ink);
+      padding: 1rem 0;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .links a:hover {
+      background: var(--ink);
+      color: var(--orange);
+      padding-left: 1rem;
+    }
+
+    /* Panic List */
+    .panic-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .panic-item p { font-family: var(--mono); font-size: 0.9rem; margin-top: 0.5rem; line-height: 1.4; color: #555; }
+    .panic-title { 
+      font-family: var(--mono); 
+      font-weight: 900; 
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .row {
+      padding: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    
+
+    .row + .row { border-top: 1px solid var(--ink); }
+    .tactics .row + .row { border-color: rgba(255,255,255,0.2); }
+
+    .number { font-family: var(--mono); font-size: 0.8rem; width: 20%; opacity: 0.6; }
+    .content { width: 75%; font-size: 1.2rem; line-height: 1.2; font-family: var(--serif); }
+
+    footer {
+      grid-column: span 12;
+      text-align: center;
+      padding: 6rem 0 2rem 0;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      opacity: 0.5;
+    }
+
+
+    @media (max-width: 800px) {
+      .wrapper { display: flex; flex-direction: column; }
+      .head h1 { font-size: 4rem; }
+      .panic { margin: 0; border: 1px solid var(--ink); }
+      .access, .tactics { transform: none; }
+      .panic-grid { grid-template-columns: 1fr; }
+      .vertical-type { writing-mode: horizontal-tb; position: static; margin-bottom: 1rem; }
+    }
+
+
+  </style>
+</head>
+
+<body>
+
+  <div class="wrapper">
+
+    <div class="box head">
+      <div class="info">
+        <span>index.html</span>
+        <span>RISD WINTER SESSION</span>
+      </div>
+      <h1>CTC 2101<br>STUDIO RESOURCES</h1>
+    </div>
+
+    <div class="box access">
+      <span class="vertical-type">01 // ACCESS</span>
+      <div class="links">
+        <a class="serif" href="https://docs.google.com/document/d/1hhMzte07x0qT807vI6mmnsDrLjnlwKY5joRXozcK4mE/edit?tab=t.0">Syllabus</a>
+        <a class="serif" href="https://risdedu.instructure.com/courses/18670">Canvas</a>
+        <a class="serif" href="https://www.are.na/taehee-_/ws-104-project-one-pt-1-2">Are.na</a>
+        <a class="serif" href="https://www.w3schools.com/html/default.asp">W3School</a>
+      </div>
+    </div>
+
+    <div class="box panic">
+      <div style="display:flex; justify-content:space-between; border-bottom:1px solid #ccc; padding-bottom:1rem;">
+        <span class="mono">02 // PANIC CHECK</span>
+        <span class="mono" style="color:var(--red);">[ ! ]</span>
+      </div>
+
+      <div class="panic-grid">
+        <div class="panic-item">
+          <span class="panic-title">DID YOU SAVE?</span>
+          <p>If the dot is white, the file is unsaved. CMD+S saves lives.</p>
+        </div>
+        <div class="panic-item">
+          <span class="panic-title">SRC vs HREF</span>
+          <p>Images use src. Links use href. Do not mix them.</p>
+        </div>
+        <div class="panic-item">
+          <span class="panic-title">CAPITALS KILL</span>
+          <p>Macs don't care about capitals. The server does.</p>
+        </div>
+        <div class="panic-item">
+          <span class="panic-title">THE INVISIBLE DIV</span>
+          <p>Layout exploded? You didn't close a tag. Find the missing &lt;/div&gt;.</p>
+        </div>
+        <div class="panic-item">
+          <span class="panic-title">DOT SLASH</span>
+          <p>./ means "Right Here." ../ means "Go Back."</p>
+        </div>
+        <div class="panic-item">
+          <span class="panic-title">SILENT TREATMENT</span>
+          <p>CSS ignoring you? Check the line above. You missed a semicolon.</p>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="quote">
+      <span class="serif" style="font-size: 2.5rem; line-height: 1.3;">  If it works,<br>don’t touch it.</span>
+    </div>
+
+
+    <div class="box rules">
+      <span class="mono" style="display:block; margin-bottom:2rem; font-size:1.2rem;">03 // RULES</span>
+      
+      <div class="row">
+        <span class="number">NO. 1</span>
+        <span class="content">Make it ugly first. <br><i class="serif" style="color:#666; font-size:0.9em;">Pretty broken code is still broken.</i></span>
+      </div>
+      
+      <div class="row">
+        <span class="number">NO. 2</span>
+        <span class="content">Console.log() is your therapist. <br><i class="serif" style="color:#666; font-size:0.9em;">Talk to it.</i></span>
+      </div>
+      
+      <div class="row">
+        <span class="number">NO. 3</span>
+        <span class="content">Computers are literal genies. <br><i class="serif" style="color:#666; font-size:0.9em;">They grant exactly what you ask.</i></span>
+      </div>
+
+      <div class="row">
+        <span class="number">NO. 4</span>
+        <span class="content">Inspect is your X-Ray. <br><i class="serif" style="color:#666; font-size:0.9em;">Coding without it is surgery in the dark.</i></span>
+      </div>
+    </div>
+
+    <div class="box tactics">
+      <span class="mono" style="display:block; margin-bottom:2rem; font-size:1.2rem; opacity:0.8;">TACTICS</span>
+
+      <div class="row">
+        <span class="number">A</span>
+        <span class="content">Draw it out. <br><i class="serif" style="opacity:0.7; font-size:0.9em;">Logic is invisible. Paper makes it real.</i></span>
+      </div>
+
+      <div class="row">
+        <span class="number">B</span>
+        <span class="content">Walk Away. <br><i class="serif" style="opacity:0.7; font-size:0.9em;">The solution is in the hallway.</i></span>
+      </div>
+
+      <div class="row">
+        <span class="number">C</span>
+        <span class="content">Rubber Ducking. <br><i class="serif" style="opacity:0.7; font-size:0.9em;">Explain code out loud to find the error.</i></span>
+      </div>
+
+      <div class="row">
+        <span class="number">D</span>
+        <span class="content">Time Travel. <br><i class="serif" style="opacity:0.7; font-size:0.9em;">Commit before you experiment.</i></span>
+      </div>
+    </div>
+
+    <footer>
+      END OF INDEX
+    </footer>
+
+  </div>
+
+</body>
+</html>
